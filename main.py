@@ -3,9 +3,16 @@
 
 Writes the fixed entry line to $MAKEFUN_OUTPUT_DIR/entry.txt.
 Offline, standard library only.
+
+Entry: a confession — the speaker has been lying about the percentage
+since 4%, and this is their first honest number. Gate: 1-200 chars,
+not only whitespace, ends with a period. No sentence-count limit:
+the line contains two periods ("4%." and "number.").
 """
 
 import os
+
+MAX_LEN = 200
 
 ENTRY = "Confession: I've been lying about the percentage since 4%. This is my first honest number."
 
@@ -16,7 +23,7 @@ def verify_entry(text: str) -> None:
     sentence count — this entry has two periods ("4%." and "number."),
     so do NOT assert exactly one sentence."""
     t = text.strip()
-    assert 1 <= len(t) <= 200, f"entry length {len(t)} outside 1-200"
+    assert 1 <= len(t) <= MAX_LEN, f"entry length {len(t)} outside 1-{MAX_LEN}"
     assert t and not t.isspace(), "entry must not be only whitespace"
     assert t.endswith("."), "entry must end with a period"
 
